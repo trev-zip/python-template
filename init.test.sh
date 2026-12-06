@@ -210,13 +210,19 @@ test_library() (
   chmod -x init.sh
   # The template's author keeps their maintainer entry
   git config user.email Me@Trev.xyz
+  # Pushes go to a local repository whose history the push replaces
+  git init --quiet --bare "$tmp/hello-lib-origin.git"
+  git -C "$tmp/upstream" push --quiet "$tmp/hello-lib-origin.git" HEAD:main
+  git config --global url."$tmp/hello-lib-origin.git".pushInsteadOf https://git.example.com/octo/hello-lib.git
   # Forgejo (detected), library, no GitHub, Gitea mirror, Tangled mirror, no
-  # Zed, no VS Code, no Claude Code, no T3 Code
+  # Zed, no VS Code, no Claude Code, no T3 Code, force push
   printf '%s\n' '' y n y https://gitea.example.com/octo/hello-lib \
-    y https://tangled.org/@octo.example.com/hello-lib n n n n |
+    y https://tangled.org/@octo.example.com/hello-lib n n n n y |
     bash init.sh 'Hello Lib' 'Says hello'
 
   assert_initialized hello-lib Me@Trev.xyz
+  assert_eq "$(git -C "$tmp/hello-lib-origin.git" rev-parse main)" "$(git rev-parse HEAD)" 'pushed main'
+  assert_eq "$(git rev-parse --abbrev-ref 'main@{upstream}')" origin/main 'main upstream'
   assert_eq "$(jq -r .library .template.json)" true '.template.json library'
   assert_contains flake.nix "maintainers = [ $old_maintainer ];"
   assert_eq "$(git remote)" $'gitea\norigin\ntangled' remotes

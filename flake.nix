@@ -59,7 +59,7 @@
               pythonEnv
               uv
               ruff
-              pyright
+              pyrefly
 
               vscode-json-languageserver # json
               yaml-language-server # yaml
@@ -206,11 +206,11 @@
             packages = with pkgs; [
               pythonEnv
               ruff
-              pyright
+              pyrefly
             ];
             script = ''
               ruff check
-              pyright --warnings
+              pyrefly check --min-severity warn
             '';
           };
 
@@ -220,7 +220,7 @@
               git
               python
               ruff
-              pyright
+              pyrefly
               jq
               shellcheck
               self.formatter.${system}

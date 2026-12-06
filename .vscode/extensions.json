@@ -1,7 +1,7 @@
 {
   "recommendations": [
     "charliermarsh.ruff",
-    "ms-pyright.pyright",
+    "meta.pyrefly",
     "oxc.oxc-vscode",
     "jnoortheen.nix-ide",
     "redhat.vscode-yaml",

@@ -53,11 +53,11 @@ ruff format .
 nix flake check
 ```
 
-with [ruff](https://docs.astral.sh/ruff/) and [pyright](https://microsoft.github.io/pyright/):
+with [ruff](https://docs.astral.sh/ruff/) and [pyrefly](https://pyrefly.org/):
 
 ```sh
 ruff check
-pyright --warnings
+pyrefly check --min-severity warn
 ```
 
 ### build

@@ -251,7 +251,7 @@ test_library() (
   [[ -f src/hello_lib/py.typed && -f tests/test_hello.py ]] || fail 'library files are missing'
   ruff check
   ruff format --check
-  pyright --warnings
+  pyrefly check --min-severity warn
   PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python -m unittest discover --start-directory tests
 )
 

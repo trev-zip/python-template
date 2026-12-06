@@ -19,5 +19,5 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = "python_template"
 
-[tool.pyright]
-typeCheckingMode = "strict"
+[tool.pyrefly]
+preset = "strict"

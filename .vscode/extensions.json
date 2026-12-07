@@ -1,5 +1,6 @@
 {
   "recommendations": [
+    "mkhl.direnv",
     "charliermarsh.ruff",
     "meta.pyrefly",
     "oxc.oxc-vscode",

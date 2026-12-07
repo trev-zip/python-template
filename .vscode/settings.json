@@ -3,6 +3,11 @@
     ".envrc*": "shellscript"
   },
 
+  "files.readonlyInclude": {
+    "flake.lock": true,
+    "uv.lock": true
+  },
+
   "editor.semanticHighlighting.enabled": true,
 
   "explorer.fileNesting.patterns": {

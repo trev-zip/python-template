@@ -25,7 +25,6 @@ Renovate opens automerging fix PRs for vulnerable direct dependencies, so check 
 
    ```toml
    version = 1
-   
    [ignore]
    ids = [
      "GHSA-0000-0000-0000", # reason
